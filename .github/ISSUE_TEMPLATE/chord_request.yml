@@ -1,0 +1,55 @@
+name: Chord request
+description: A chord diagram is missing, wrong, or hard to play.
+title: "Chord: "
+labels: ["chord data", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No coding needed. Tell us the chord and, if you know it, how you play it.
+        Fret notation goes from the **low E string to the high e string**, with `x` for a muted string and `0` for an open one. Example: C major is `x32010`.
+  - type: input
+    id: chord
+    attributes:
+      label: Chord name
+      placeholder: Cadd9, F#m7b5, G/B …
+    validations:
+      required: true
+  - type: dropdown
+    id: instrument
+    attributes:
+      label: Instrument
+      options:
+        - Guitar (standard tuning)
+        - Ukulele
+        - Bass
+        - Piano
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's the problem?
+      options:
+        - There is no diagram for this chord
+        - The diagram is wrong
+        - I'd like an easier or alternative fingering
+    validations:
+      required: true
+  - type: input
+    id: frets
+    attributes:
+      label: How do you play it? (frets, low to high)
+      placeholder: x32030
+  - type: input
+    id: fingers
+    attributes:
+      label: Fingers (optional)
+      description: 1 = index, 2 = middle, 3 = ring, 4 = pinky, 0 = none.
+      placeholder: "032040"
+  - type: textarea
+    id: source
+    attributes:
+      label: Song or source (optional)
+      description: A song that uses it, or where the fingering comes from.

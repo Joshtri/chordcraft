@@ -1,0 +1,43 @@
+name: Bug report
+description: Something shows up wrong or doesn't work.
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! A song or chord that shows the problem is the most helpful thing you can include.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: I typed [Bb/D] and the chord sheet showed …
+    validations:
+      required: true
+  - type: textarea
+    id: song
+    attributes:
+      label: Song text that shows the problem
+      description: Paste the song text (or the part that breaks). It will be shown as code.
+      render: text
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      multiple: true
+      options:
+        - Web app (browser)
+        - Desktop app (Windows)
+        - Desktop app (macOS)
+        - Website / landing page
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 140 on Android, Safari on iPhone, …
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: Drag images here if they help.
