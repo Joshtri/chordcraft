@@ -1,6 +1,6 @@
 import { Menu } from '@base-ui/react/menu';
 import { ListPlus } from 'lucide-react';
-import { SECTION_TYPES, type SectionType } from '../../core/section';
+import { SECTION_TYPES, type SectionType } from '@chordcraft/core';
 import { SECTION_LIST_KEY } from './editor/sectionHint';
 import { buttonClass, cn, menuGroupLabelClass, menuItemClass, menuPopupClass, positionerClass } from './ui/recipes';
 import { Kbd, Tip } from './ui/Tip';

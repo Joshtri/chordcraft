@@ -1,6 +1,6 @@
 import { Pencil, Play } from 'lucide-react';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import type { TabBlock } from '../../core/tab';
+import type { TabBlock } from '@chordcraft/core';
 import type { Store, TabCursor } from '../hooks/useSongPlayer';
 import { Button } from './ui/Button';
 import { cn } from './ui/recipes';

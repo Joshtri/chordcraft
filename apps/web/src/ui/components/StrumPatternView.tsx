@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
-import { strokeIndex, type StrumPattern } from '../../core/strum';
+import { strokeIndex, type StrumPattern } from '@chordcraft/core';
 import type { SlotStore } from '../hooks/useSongPlayer';
 import { cn } from './ui/recipes';
 

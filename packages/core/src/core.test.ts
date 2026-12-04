@@ -1,5 +1,6 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { isChord, parseChord, transposeChord } from './chord';
 import { fileBaseName, parseChordSheetFile, toChordPro, toPlainText } from './export/formats';
@@ -15,7 +16,7 @@ import { STRUM_PATTERNS, strokeAt, strokeIndex, strumPattern } from './strum';
 import { hasBracketChords, importChordSheet, isChordLine, isChordsAboveLyrics } from './ugImport';
 
 const db = JSON.parse(
-  readFileSync(new URL('../../node_modules/@tombatossals/chords-db/lib/guitar.json', import.meta.url), 'utf8'),
+  readFileSync(createRequire(import.meta.url).resolve('@tombatossals/chords-db/lib/guitar.json'), 'utf8'),
 ) as ChordDb;
 
 describe('chords', () => {

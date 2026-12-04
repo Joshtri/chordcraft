@@ -10,7 +10,7 @@ import {
   type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { STANDARD_TUNING } from '../../core/shapes/pitches';
+import { STANDARD_TUNING } from '@chordcraft/core';
 import {
   emptyGrid,
   gridIsEmpty,
@@ -25,7 +25,7 @@ import {
   type TabGrid,
   type TabSpot,
   withFret,
-} from '../../core/tab';
+} from '@chordcraft/core';
 import { audioNow, playNotes, stopChord } from '../audio/guitar';
 import { shortcutLabel } from '../shortcuts';
 import { Button } from './ui/Button';

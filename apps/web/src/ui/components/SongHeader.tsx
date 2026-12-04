@@ -1,8 +1,8 @@
 import { Field } from '@base-ui/react/field';
 import { Input } from '@base-ui/react/input';
 import { Minus, Plus } from 'lucide-react';
-import { KEYS } from '../../core/notes';
-import type { Song } from '../../core/song';
+import { KEYS } from '@chordcraft/core';
+import type { Song } from '@chordcraft/core';
 import type { SaveStatus } from '../hooks/useSongDraft';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { Tip } from './ui/Tip';

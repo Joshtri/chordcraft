@@ -1,4 +1,4 @@
-import { createSong, EXAMPLE_SONG, type Song, type SongData } from '../core/song';
+import { createSong, EXAMPLE_SONG, type Song, type SongData } from '@chordcraft/core';
 import { db, migrateLegacyDatabase } from './db';
 
 export function getSong(id: string): Promise<Song | undefined> {

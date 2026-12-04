@@ -1,5 +1,5 @@
 import guitarJsonUrl from '@tombatossals/chords-db/lib/guitar.json?url';
-import type { ChordDb } from './types';
+import type { ChordDb } from '@chordcraft/core';
 
 let pending: Promise<ChordDb> | null = null;
 

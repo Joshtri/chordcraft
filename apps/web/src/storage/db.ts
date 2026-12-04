@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Song } from '../core/song';
-import { DEFAULT_STRUM } from '../core/strum';
+import type { Song } from '@chordcraft/core';
+import { DEFAULT_STRUM } from '@chordcraft/core';
 
 export type ThemeSetting = 'system' | 'light' | 'dark';
 

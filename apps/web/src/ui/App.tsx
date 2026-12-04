@@ -8,10 +8,10 @@ import { AArrowDown, AArrowUp, ClipboardPaste, FilePlus2, Guitar, PanelLeft } fr
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AuthGate } from '../auth/AuthGate';
 import { VerifyEmailBanner } from '../auth/VerifyEmailBanner';
-import { transposeKey } from '../core/notes';
-import { sectionLabelFor } from '../core/section';
-import { chordSequence, removeChordAt, replaceChordAt, transposeSource } from '../core/sheet';
-import type { Song } from '../core/song';
+import { transposeKey } from '@chordcraft/core';
+import { sectionLabelFor } from '@chordcraft/core';
+import { chordSequence, removeChordAt, replaceChordAt, transposeSource } from '@chordcraft/core';
+import type { Song } from '@chordcraft/core';
 import { db } from '../storage/db';
 import { updateSettings } from '../storage/settings';
 import { addSongs, deleteSong, ensureFirstRunSong } from '../storage/songs';

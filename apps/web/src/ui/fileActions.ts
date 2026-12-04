@@ -1,12 +1,12 @@
-import { fileBaseName, parseChordSheetFile, toChordPro, toPlainText } from '../core/export/formats';
+import { fileBaseName, parseChordSheetFile, toChordPro, toPlainText } from '@chordcraft/core';
 import {
   isProjectFileName,
   LEGACY_PROJECT_EXTENSION,
   parseProjectFile,
   PROJECT_EXTENSION,
   toProjectFile,
-} from '../core/export/projectFile';
-import type { SongData } from '../core/song';
+} from '@chordcraft/core';
+import type { SongData } from '@chordcraft/core';
 import { getPlatform, type FileFilter } from '../platform';
 
 const PROJECT_FILTER: FileFilter = { name: 'ChordCraft project', extensions: [PROJECT_EXTENSION] };

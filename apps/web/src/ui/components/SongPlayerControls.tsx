@@ -3,7 +3,7 @@ import { Popover } from '@base-ui/react/popover';
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { Minus, Play, Plus, Square } from 'lucide-react';
-import { STRUM_PATTERNS, strumPattern } from '../../core/strum';
+import { STRUM_PATTERNS, strumPattern } from '@chordcraft/core';
 import { updateSettings } from '../../storage/settings';
 import type { SongPlayer } from '../hooks/useSongPlayer';
 import { Button } from './ui/Button';

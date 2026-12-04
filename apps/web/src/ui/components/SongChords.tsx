@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { collectChords } from '../../core/sheet';
+import { collectChords } from '@chordcraft/core';
 import { ChordShapeViewer } from './ChordShapeViewer';
 import { cn } from './ui/recipes';
 import { revealInScroll, Scroll } from './ui/Scroll';

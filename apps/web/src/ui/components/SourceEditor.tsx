@@ -10,9 +10,9 @@ import {
   type ViewUpdate,
 } from '@codemirror/view';
 import { type Ref, useEffect, useImperativeHandle, useRef } from 'react';
-import { isChord } from '../../core/chord';
-import { isSectionLabel } from '../../core/section';
-import { importChordSheet, isChordsAboveLyrics } from '../../core/ugImport';
+import { isChord } from '@chordcraft/core';
+import { isSectionLabel } from '@chordcraft/core';
+import { importChordSheet, isChordsAboveLyrics } from '@chordcraft/core';
 import { shortcutLabel } from '../shortcuts';
 import { notify } from '../toast';
 import { sectionAssist } from './editor/sectionAssist';

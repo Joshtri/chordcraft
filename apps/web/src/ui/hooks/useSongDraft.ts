@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Song } from '../../core/song';
+import type { Song } from '@chordcraft/core';
 import { getSong, saveSong } from '../../storage/songs';
 
 export type SaveStatus = 'saved' | 'saving' | 'error';

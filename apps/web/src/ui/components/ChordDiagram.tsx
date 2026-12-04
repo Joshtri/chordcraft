@@ -1,4 +1,4 @@
-import type { ChordShape } from '../../core/shapes/types';
+import type { ChordShape } from '@chordcraft/core';
 import { cn } from './ui/recipes';
 
 interface Props {

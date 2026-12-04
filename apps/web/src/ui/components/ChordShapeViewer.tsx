@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Music, Play } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { findShapes } from '../../core/shapes/lookup';
-import { chordPitches, pitchNames } from '../../core/shapes/pitches';
+import { findShapes } from '@chordcraft/core';
+import { chordPitches, pitchNames } from '@chordcraft/core';
 import { playChord } from '../audio/guitar';
 import { useChordDb } from '../hooks/useChordDb';
 import { ChordDiagram } from './ChordDiagram';
