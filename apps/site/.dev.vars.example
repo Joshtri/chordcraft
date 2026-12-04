@@ -1,0 +1,11 @@
+# Copy to .dev.vars for `bun run dev:api`. Never commit .dev.vars.
+# These are Cloudflare's public Turnstile test keys: the bot check always passes.
+# https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+TURNSTILE_HOSTNAMES=localhost
+
+# Email stays off locally unless all three are set.
+# EMAIL_FROM=
+# EMAIL_API_TOKEN=
+# CF_ACCOUNT_ID=

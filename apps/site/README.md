@@ -28,7 +28,7 @@ Set these in `.env`:
 
 ## Accounts
 
-The app (web and desktop) asks people to sign up or log in with an email and password before they can use it. Songs still stay on each device; the account only holds the email, so you can count users.
+Accounts are optional: the app (web and desktop) works without one, and people can sign up or log in from its Settings menu. Songs always stay on each device; the account only holds the email.
 
 - `functions/api/`: the API, run by Cloudflare Pages Functions. `auth/signup`, `auth/login`, `auth/logout`, `auth/me`, `auth/account` (delete) and `admin/stats`.
 - `server/auth.ts`: shared code. Passwords are hashed with PBKDF2 (100,000 rounds, the Workers maximum). Sessions last 90 days and renew while in use; only a hash of each token is stored. 10 wrong passwords lock an email for 15 minutes.
@@ -44,7 +44,7 @@ Sign up and "forgot password" need a passed Cloudflare Turnstile check (`server/
 
 Turnstile can't run inside the desktop window, so the desktop app opens sign up and "forgot password" in the browser.
 
-On this computer, `.dev.vars` uses Cloudflare's test keys, which always pass, and emails are printed in the `bun run dev:api` console instead of being sent.
+For local development, copy `.dev.vars.example` to `.dev.vars`. It uses Cloudflare's test keys, which always pass, and emails are printed in the `bun run dev:api` console instead of being sent.
 
 ### Turning on email
 
@@ -52,7 +52,8 @@ Confirmation and reset emails stay off (no reminder, no "Forgot password?" link)
 
 1. Add the domain to Cloudflare, then run `bunx wrangler email sending enable your-domain.com`.
 2. Create an API token with the **Email Sending: Edit** permission (dash.cloudflare.com → My Profile → API Tokens), then store it: `bunx wrangler pages secret put EMAIL_API_TOKEN --project-name chordcraft`.
-3. Set `EMAIL_FROM` in `wrangler.toml` to an address on that domain, such as `no-reply@your-domain.com`, and run `bun run deploy`.
+3. Store your Cloudflare account ID the same way: `bunx wrangler pages secret put CF_ACCOUNT_ID --project-name chordcraft`.
+4. Set `EMAIL_FROM` in `wrangler.toml` to an address on that domain, such as `no-reply@your-domain.com`, and run `bun run deploy`.
 
 ## Desktop installers
 
