@@ -21,6 +21,8 @@ import {
 import { useTurnstile } from './useTurnstile';
 
 type Mode = 'signup' | 'login' | 'forgot' | 'reset';
+/** Screens that can be opened directly. */
+export type AuthMode = Exclude<Mode, 'reset'>;
 
 export interface Notice {
   tone: 'info' | 'success' | 'error';
@@ -30,11 +32,15 @@ export interface Notice {
 interface Props {
   /** Waiting for the server to say whether the saved session still works. */
   checking: boolean;
+  /** Screen to start on. Defaults to what the page address asks for, else log in or sign up. */
+  mode?: AuthMode;
   notice?: Notice;
   options: AuthOptions;
   /** From an emailed "choose a new password" link. */
   resetToken: string | null;
   onSignedIn(user: User): void;
+  /** Goes back to the app without an account. */
+  onSkip(): void;
 }
 
 const labelClass = 'text-sm font-semibold text-fg';
@@ -47,9 +53,10 @@ type FieldError = { field: 'email' | 'password' | 'form'; message: string } | nu
 
 const asApiError = (e: unknown) => (e instanceof ApiError ? e : new ApiError(0, 'unknown', 'Something went wrong. Try again.'));
 
-/** The sign up, log in and password reset screens shown before the app. */
-export function AuthScreen({ checking, notice, options, resetToken, onSignedIn }: Props) {
+/** The optional sign up, log in and password reset screens. */
+export function AuthScreen({ checking, mode: startMode, notice, options, resetToken, onSignedIn, onSkip }: Props) {
   const [mode, setMode] = useState<Mode>((): Mode => {
+    if (startMode) return startMode;
     if (resetToken) return 'reset';
     return link.mode ?? (knownDevice() ? 'login' : 'signup');
   });
@@ -154,6 +161,13 @@ export function AuthScreen({ checking, notice, options, resetToken, onSignedIn }
             .
           </p>
         )}
+
+        <div className="mt-6 flex max-w-[380px] flex-col items-center gap-1 text-center text-sm text-fg-muted">
+          <button type="button" onClick={onSkip} className={linkButton}>
+            Continue without an account
+          </button>
+          <p className="text-xs text-pretty">Songs are saved on this device either way.</p>
+        </div>
       </main>
     </div>
   );

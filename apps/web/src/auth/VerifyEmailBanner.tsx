@@ -4,13 +4,19 @@ import { Button } from '../ui/components/ui/Button';
 import { cn, iconButtonClass } from '../ui/components/ui/recipes';
 import { notify, notifyError } from '../ui/toast';
 import { ApiError } from './api';
-import { useAuth } from './AuthGate';
+import { useAuth, useSignedInAuth } from './AuthGate';
 
 const DISMISSED_KEY = 'chordcraft.verifyBannerHidden';
 
 /** Asks people to confirm their email, with a way to send the link again. Hidden for this session once closed. */
 export function VerifyEmailBanner({ className }: { className?: string }) {
-  const { user, offline, emailEnabled } = useAuth();
+  const { user } = useAuth();
+  // keyed by account, so the hidden state is read again for a different login
+  return user ? <Banner key={user.id} className={className} /> : null;
+}
+
+function Banner({ className }: { className?: string }) {
+  const { user, offline, emailEnabled } = useSignedInAuth();
   const [hidden, setHidden] = useState(() => {
     try {
       return sessionStorage.getItem(DISMISSED_KEY) === user.id;
@@ -56,7 +62,7 @@ export function useResendVerification() {
     setBusy(true);
     try {
       await resendVerification();
-      notify('Confirmation link sent', `Check ${user.email}, and the spam folder too.`);
+      notify('Confirmation link sent', `Check ${user?.email ?? 'your inbox'}, and the spam folder too.`);
     } catch (error) {
       notifyError('Couldn’t send the link', error instanceof ApiError ? error.message : 'Try again in a moment.');
     }

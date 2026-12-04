@@ -12,11 +12,11 @@ import {
   inputClass,
 } from '../ui/components/ui/recipes';
 import { ApiError } from './api';
-import { useAuth } from './AuthGate';
+import { useSignedInAuth } from './AuthGate';
 
 /** Asks for the password before deleting the account. Songs on the device stay. */
 export function DeleteAccountDialog({ open, onOpenChange }: { open: boolean; onOpenChange(open: boolean): void }) {
-  const { user, deleteAccount } = useAuth();
+  const { user, deleteAccount } = useSignedInAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const id = useId();

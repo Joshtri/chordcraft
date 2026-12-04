@@ -120,8 +120,8 @@ const id: Copy = {
     title: 'Pertanyaan sebelum lagu pertamamu',
     sub: 'Pertanyaan yang biasa ditanyakan musisi sebelum menempel lagu pertamanya.',
     items: [
-      { q: 'Apakah ChordCraft gratis?', a: 'Ya. Semua fitur bisa dipakai tanpa bayar. Kamu hanya perlu akun gratis.' },
-      { q: 'Perlu bikin akun?', a: 'Ya, akun gratis. Daftar dengan email dan kata sandi saat pertama membuka aplikasinya. Akunmu hanya menyimpan email; lagumu tetap di perangkatmu.' },
+      { q: 'Apakah ChordCraft gratis?', a: 'Ya. Semua fitur bisa dipakai tanpa bayar, dan tanpa akun.' },
+      { q: 'Perlu bikin akun?', a: 'Tidak. Aplikasinya langsung bisa dipakai dan lagumu disimpan di perangkatmu. Akun gratis bersifat opsional dan hanya menyimpan email.' },
       {
         q: 'Lagu saya disimpan di mana?',
         a: 'Di perangkatmu. Versi browser menyimpannya di penyimpanan browser, dan aplikasi desktop menyimpannya di komputermu. Tidak ada yang diunggah. Menghapus data browser juga menghapus lagunya, jadi sesekali ekspor cadangan .chordcraft.',
@@ -135,7 +135,7 @@ const id: Copy = {
         a: 'File proyek ChordCraft (.chordcraft), file ChordPro (.cho, .chopro, .chordpro, .crd), dan teks biasa (.txt). Satu file proyek bisa berisi satu lagu atau seluruh koleksimu.',
       },
       { q: 'Bisa dipakai di HP?', a: 'Bisa, lewat browser di HP. Tampilannya menyesuaikan layar kecil dan daftar lagu pindah ke laci samping. Aplikasi desktop tersedia untuk Windows dan macOS.' },
-      { q: 'Bisa dipakai tanpa internet?', a: 'Aplikasi desktop bisa dipakai tanpa internet setelah kamu login pertama kali. Versi browser butuh koneksi untuk membuka halamannya, dan lagu yang tersimpan tetap ada di perangkatmu.' },
+      { q: 'Bisa dipakai tanpa internet?', a: 'Aplikasi desktop bisa dipakai tanpa internet. Versi browser butuh koneksi untuk membuka halamannya, dan lagu yang tersimpan tetap ada di perangkatmu.' },
       { q: 'Hanya untuk gitar?', a: 'Diagram chord dan suaranya untuk gitar dengan stem standar. Lembar chordnya sendiri bisa dipakai untuk alat musik apa pun, termasuk piano, ukulele, dan bass.' },
       { q: 'Mengerti nama bagian dalam bahasa Indonesia?', a: 'Ya. Reff, Bait, Pembuka, Jembatan, dan Penutup dikenali sebagai Chorus, Verse, Intro, Bridge, dan Outro.' },
       { q: 'Bisa mencetak lagu?', a: 'Bisa. Cetak menghasilkan lembar yang bersih dengan chord di atas lirik, tanpa tampilan editor di sekitarnya.' },
@@ -163,7 +163,7 @@ const id: Copy = {
       intro: 'ChordCraft dibuat supaya lagumu tetap bersamamu.',
       sections: [
         { h: 'Lagumu', p: 'Lagu dan pengaturan disimpan di perangkatmu: di penyimpanan browser untuk versi web, atau di komputermu untuk aplikasi desktop. Semuanya tidak dikirim ke kami atau ke siapa pun.' },
-        { h: 'Akunmu', p: 'Untuk memakai ChordCraft kamu membuat akun dengan email dan kata sandi. Kami menyimpan emailmu, bentuk acak (hash) dari kata sandimu yang tidak bisa diubah kembali menjadi kata sandi, kapan kamu mendaftar, kapan terakhir memakai aplikasi, dan apakah kamu memakai versi web atau desktop. Data ini hanya dipakai agar kamu bisa login dan untuk menghitung berapa orang yang memakai ChordCraft. Kami tidak pernah menjualnya atau membagikannya untuk iklan. Kamu bisa menghapus akunmu kapan saja dari Pengaturan di aplikasi, dan data ini ikut terhapus.' },
+        { h: 'Akunmu', p: 'Akun bersifat opsional: ChordCraft bisa dipakai tanpa akun. Kalau kamu membuat akun dengan email dan kata sandi, kami menyimpan emailmu, bentuk acak (hash) dari kata sandimu yang tidak bisa diubah kembali menjadi kata sandi, kapan kamu mendaftar, kapan terakhir memakai aplikasi, dan apakah kamu memakai versi web atau desktop. Data ini hanya dipakai agar kamu bisa login dan untuk menghitung berapa orang yang memakai ChordCraft. Kami tidak pernah menjualnya atau membagikannya untuk iklan. Kamu bisa menghapus akunmu kapan saja dari Pengaturan di aplikasi, dan data ini ikut terhapus.' },
         { h: 'Situs ini', p: 'Server yang menyajikan ChordCraft bisa menyimpan log standar, seperti alamat IP, jenis browser, dan waktu permintaan, agar layanan tetap berjalan. Log ini tidak dipakai untuk mengenali kamu.' },
         { h: 'Email dan cek bot', p: 'Kami hanya mengirim email tentang akunmu: link untuk mengonfirmasi alamat email, dan link untuk mengatur ulang kata sandi saat kamu memintanya. Kami tidak pernah mengirim newsletter atau iklan. Saat kamu mendaftar atau meminta reset kata sandi, Cloudflare Turnstile memeriksa bahwa kamu manusia, bukan program otomatis. Pemeriksaan ini memakai sinyal dari browsermu hanya untuk keperluan itu, tanpa cookie pelacak.' },
         { h: 'Cookie', p: 'ChordCraft memakai satu cookie agar kamu tetap login di situs web. ChordCraft tidak memakai cookie pelacak atau iklan. Pilihan bahasamu diingat di penyimpanan browser.' },
@@ -175,7 +175,7 @@ const id: Copy = {
       intro: 'Dengan memakai ChordCraft, kamu setuju dengan ketentuan ini.',
       sections: [
         { h: 'Memakai ChordCraft', p: 'Kamu boleh memakai ChordCraft untuk keperluan pribadi, gereja, sekolah, atau band. Jangan memakainya untuk melanggar hukum atau merusak layanan.' },
-        { h: 'Akunmu', p: 'Kamu perlu akun gratis untuk memakai ChordCraft. Jangan bagikan kata sandimu, karena siapa pun yang tahu bisa login sebagai kamu. Kami bisa menutup akun yang dipakai untuk merusak layanan.' },
+        { h: 'Akunmu', p: 'Akun bersifat opsional dan gratis. Kalau kamu membuatnya, jangan bagikan kata sandimu, karena siapa pun yang tahu bisa login sebagai kamu. Kami bisa menutup akun yang dipakai untuk merusak layanan.' },
         { h: 'Kontenmu', p: 'Lagu yang kamu tulis atau tempel adalah milikmu. Lirik dan chord karya orang lain tetap milik penciptanya, jadi hormati hak ciptanya saat membagikan atau mencetaknya.' },
         { h: 'Tanpa jaminan', p: 'ChordCraft disediakan apa adanya. Kami berusaha menjaganya tetap andal, tapi tidak bisa menjamin bebas dari kesalahan. Simpan cadangan untuk lagu yang penting bagimu.' },
         { h: 'Perubahan', p: 'Ketentuan ini bisa diperbarui. Tanggal di atas menunjukkan versi terbaru.' },
