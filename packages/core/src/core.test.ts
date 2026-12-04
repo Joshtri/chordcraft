@@ -184,6 +184,12 @@ describe('files', () => {
 
   it('makes safe file names', () => {
     expect(fileBaseName('Kasih Setia-Mu (Live!)')).toBe('kasih-setia-mu-live');
+    expect(fileBaseName('Kau Baik (Live)')).toBe('kau-baik-live');
+    expect(fileBaseName('Café au Lait')).toBe('cafe-au-lait');
+    expect(fileBaseName('夜に駆ける')).toBe('夜に駆ける');
+    expect(fileBaseName('Привет мир')).toBe('привет-мир');
+    expect(fileBaseName('สวัสดี')).toBe('สวัสดี');
+    expect(fileBaseName('Song / Title: *?<>|\\')).toBe('song-title');
     expect(fileBaseName('???')).toBe('song');
   });
 });
