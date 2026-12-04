@@ -22,11 +22,13 @@ import { parseSheet, transposeSource } from '@chordcraft/core';
 transposeSource('[G]Morning [C]light', 2); // "[A]Morning [D]light"
 ```
 
-This package is internal to the monorepo for now (`private: true`) and is not published to npm.
+Not published to npm yet. It already builds as ESM + CommonJS with type declarations and is checked in CI; see [docs/core-package.md](../../docs/core-package.md) for the API and release plan.
 
 ## Commands
 
 ```sh
-bun run test        # Vitest
+bun run test           # Vitest
 bun run typecheck
+bun run build          # dist/ (ESM + CJS + types)
+bun run check:package  # build, then publint, arethetypeswrong and an ESM/CJS smoke test
 ```

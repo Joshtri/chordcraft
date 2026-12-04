@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defaultClientConditions, defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import process from "node:process";
@@ -7,6 +7,9 @@ const host = process.env.TAURI_DEV_HOST;
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
+
+  // use @chordcraft/core from source, so it never needs building first (see packages/core/package.json)
+  resolve: { conditions: ["chordcraft-source", ...defaultClientConditions] },
 
   // The website serves the app under /app/ (next to the landing page).
   // The desktop app loads its files from the root, so Tauri builds keep "/".

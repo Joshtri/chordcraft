@@ -36,3 +36,8 @@ jobs:
 
       - name: Build website and app
         run: bun run build
+
+      # Builds @chordcraft/core as it would be published and checks it (publint, arethetypeswrong,
+      # ESM + CommonJS smoke test). Nothing is published.
+      - name: Check the core package
+        run: bun run --filter @chordcraft/core check:package
