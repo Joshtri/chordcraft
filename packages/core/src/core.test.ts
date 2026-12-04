@@ -51,6 +51,16 @@ describe('sections', () => {
   );
   it('a lyric is not a label', () => expect(isSectionLabel('Chorus of angels sing')).toBe(false));
 
+  it.each([
+    ['Ending 2x', 'Ending 2x'],
+    ['Chorus 2X', 'Chorus 2X'],
+    ['[Chorus] (2x)', 'Chorus (2x)'],
+    ['Verse 2: (3x)', 'Verse 2 (3x)'],
+    ['Chorus (x2)', 'Chorus (x2)'],
+  ])('parses %s as a section with its repeat count intact', (line, label) => {
+    expect(parseSheet(line)).toEqual([{ kind: 'section', label }]);
+  });
+
   it.each(['Bait 2', 'Pre-Reff', 'Post-Chorus', 'Vamp', 'Middle 8', 'Musik', 'Penutup'])('%s (alias) is a label', (l) =>
     expect(isSectionLabel(l)).toBe(true),
   );
@@ -78,6 +88,8 @@ describe('sections', () => {
   it('numbers the next verse', () => {
     const verse = SECTION_TYPES.find((t) => t.name === 'Verse')!;
     expect(sectionLabelFor(verse, '')).toBe('Verse 1');
+    expect(sectionLabelFor(verse, 'Verse 4x')).toBe('Verse 2');
+    expect(sectionLabelFor(verse, 'Verse 3 2x')).toBe('Verse 4');
     expect(sectionLabelFor(verse, 'Verse 1\n[G]a\n\nChorus\n[C]b\n\nVerse 2\n[D]c')).toBe('Verse 3');
     expect(sectionLabelFor(SECTION_TYPES.find((t) => t.name === 'Chorus')!, 'Chorus')).toBe('Chorus');
   });
