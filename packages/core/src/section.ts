@@ -32,39 +32,7 @@ const NAMES = SECTION_TERMS.map(({ term }) => termPattern(term))
 
 const REPEAT_COUNT = String.raw`(?:x\d+|\d+x)`;
 const SECTION_RE = new RegExp(
-  String.raw`^\s*[\[({]?\s*((?:${NAMES})(?:\s*\d+)?)\s*[\])}:]?\s*(\(?${REPEAT_COUNT}\)?)?\s*import sectionData from '../data/sections.json';
-
-/**
- * Song sections ("Verse 1", "Chorus", "Reff" …). A line holding only a section
- * name becomes a label on the chord sheet. This list also feeds the editor's
- * suggestions, so musicians can find a name without knowing it beforehand.
- */
-
-export interface SectionType {
-  name: string;
-  /** Other names people write for the same part, incl. Indonesian ones. */
-  aliases: string[];
-  /** Plain-language explanation shown in suggestions. */
-  description: string;
-  /** Usually numbered: Verse 1, Verse 2 … */
-  numbered?: boolean;
-}
-
-/** Section types, from data/sections.json so they can be edited without touching code. */
-export const SECTION_TYPES: SectionType[] = sectionData.sections;
-
-/** Every accepted spelling, with the section type it belongs to. */
-export const SECTION_TERMS: { term: string; type: SectionType }[] = SECTION_TYPES.flatMap((type) =>
-  [type.name, ...type.aliases].map((term) => ({ term, type })),
-);
-
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const termPattern = (t: string) => escape(t.toLowerCase()).replace(/[-\s]+/g, '[-\\s]?');
-const NAMES = SECTION_TERMS.map(({ term }) => termPattern(term))
-  .sort((a, b) => b.length - a.length)
-  .join('|');
-
-,
+  String.raw`^\s*[\[({]?\s*((?:${NAMES})(?:\s*\d+)?)\s*[\])}:]?\s*(\(?${REPEAT_COUNT}\)?)?\s*$`,
   'i',
 );
 
