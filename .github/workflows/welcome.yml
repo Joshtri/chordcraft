@@ -1,0 +1,23 @@
+name: Welcome
+
+# Says hi on someone's first issue or pull request in this repository.
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v3
+        with:
+          issue_message: |
+            Thanks for opening your first issue here! I'll take a look soon, usually within a couple of days.
+          pr_message: |
+            Thanks for your first pull request to ChordCraft! The checks below run automatically. If one of them fails, the details link explains why, and it's fine to ask here if it's unclear. I'll review soon.
