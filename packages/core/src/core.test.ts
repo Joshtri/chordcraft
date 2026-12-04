@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { isChord, parseChord, transposeChord } from './chord';
 import { fileBaseName, parseChordSheetFile, toChordPro, toPlainText } from './export/formats';
 import { isProjectFileName, parseProjectFile, ProjectFileError, toProjectFile } from './export/projectFile';
-import { transposeKey } from './notes';
+import { noteIndex, transposeKey } from './notes';
 import { isSectionLabel, SECTION_TYPES, sectionLabelFor, suggestSectionName } from './section';
 import { findShapes, powerChordShapes } from './shapes/lookup';
 import { chordPitches, pitchNames, shapePitches, soundingPitches } from './shapes/pitches';
@@ -36,6 +36,16 @@ describe('chords', () => {
     expect(transposeChord('Bb', 1)).toBe('B');
     expect(transposeChord('Eb7', -1)).toBe('D7');
     expect(transposeChord('N.C.', 3)).toBe('N.C.');
+  });
+
+  it('transposes chords spelled with Cb, Fb, E# or B#', () => {
+    expect(noteIndex('Cb')).toBe(11);
+    expect(noteIndex('Fb')).toBe(4);
+    expect(noteIndex('E#')).toBe(5);
+    expect(noteIndex('B#')).toBe(0);
+    expect(transposeChord('Cb', 1)).toBe('C');
+    expect(transposeChord('E#', 1)).toBe('F#');
+    expect(transposeChord('Fb/Ab', 2)).toBe('Gb/Bb');
   });
 
   it('moves the song key with the chords', () => {
