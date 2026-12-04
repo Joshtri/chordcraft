@@ -15,6 +15,8 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 **Without writing code**
 
+> Never used GitHub? [Your first contribution, step by step](docs/first-contribution.md) shows how to add a chord diagram from your browser.
+
 - Report a bug: a song or chord that shows up wrong is the most useful thing you can send. Paste the song text into the issue.
 - Add a missing chord diagram yourself in [`packages/core/data/guitar-chords.json`](packages/core/data/README.md), or ask for one with the "Chord request" issue form.
 - Add section names people use in your language (like `Reff` and `Bait` in Indonesian) to [`packages/core/data/sections.json`](packages/core/data/README.md).

@@ -82,9 +82,16 @@ Most chord-related contributions only touch `packages/core`, which has fast, pla
 
 Contributions of every size are welcome, including from people who don't write code: chord diagrams and section names live in plain [JSON files](packages/core/data/README.md) you can edit in the browser, plus translations and bug reports with a song that breaks the parser.
 
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md) (setup, commit style, pull requests).
-2. Pick an issue labelled [`good first issue`](https://github.com/Joshtri/chordcraft/labels/good%20first%20issue), or open one to discuss your idea.
-3. Be kind: we follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+1. New to GitHub? Follow [your first contribution, step by step](docs/first-contribution.md): add a chord diagram from your browser in about 15 minutes.
+2. Writing code? Read [CONTRIBUTING.md](CONTRIBUTING.md) (setup, commit style, pull requests).
+3. Pick an issue labelled [`good first issue`](https://github.com/Joshtri/chordcraft/labels/good%20first%20issue), or open one to discuss your idea.
+4. Be kind: we follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Contributors
+
+Thanks to everyone who has helped build ChordCraft!
+
+<a href="https://github.com/Joshtri/chordcraft/graphs/contributors"><img src="https://contrib.rocks/image?repo=Joshtri/chordcraft" alt="Contributors"></a>
 
 ## Roadmap
 
