@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>ChordCraft · Chord sheets that stay lined up</title>
+    <meta name="description" content="Type chords in brackets right before the word. ChordCraft puts them above the lyrics, transposes them, and shows how to play each one. Free to use." />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <link rel="alternate" hreflang="en" href="%VITE_SITE_URL%/" />
+    <link rel="alternate" hreflang="id" href="%VITE_SITE_URL%/id/" />
+    <link rel="alternate" hreflang="x-default" href="%VITE_SITE_URL%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ChordCraft" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:title" content="ChordCraft · Chord sheets that stay lined up" />
+    <meta property="og:description" content="Type chords in brackets right before the word. ChordCraft puts them above the lyrics, transposes them, and shows how to play each one. Free to use." />
+    <meta property="og:image" content="%VITE_SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ChordCraft · Chord sheets that stay lined up" />
+    <meta name="twitter:description" content="Type chords in brackets right before the word. ChordCraft puts them above the lyrics, transposes them, and shows how to play each one. Free to use." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og.png" />
+    <script>
+      // First visit from an Indonesian browser: open the Indonesian page.
+      // A language picked in the switcher is remembered and always wins.
+      try {
+        var saved = localStorage.getItem('chordcraft-lang');
+        var wantsId = saved ? saved === 'id' : /^id\b/i.test(navigator.language || '');
+        if (wantsId) location.replace('/id/' + location.hash);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root" data-page="home" data-lang="en"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

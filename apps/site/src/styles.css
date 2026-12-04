@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* ChordCraft landing: clean and neutral.
+   One typeface (Geist). Geist Mono only for chord names, where a fixed width
+   keeps them lined up. Colour stays out of the way: neutral surfaces, and a
+   single amber accent reserved for chords, the one thing the product is about. */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-bg: #ffffff;
+  --color-surface: oklch(0.975 0 0);
+  --color-surface-2: oklch(0.945 0 0);
+  --color-raised: #ffffff;
+  --color-line: oklch(0 0 0 / 0.08);
+  --color-line-strong: oklch(0 0 0 / 0.16);
+  --color-fg: oklch(0.205 0 0);
+  --color-fg-muted: oklch(0.45 0 0);
+
+  /* chords: amber, 5:1 on white */
+  --color-chord: oklch(0.555 0.163 49);
+  --color-accent: oklch(0.8 0.15 75);
+  --color-on-accent: oklch(0.25 0.05 55);
+  --color-accent-soft: oklch(0.96 0.045 85);
+
+  /* main button: ink on light, white on dark */
+  --color-btn: oklch(0.205 0 0);
+  --color-btn-hover: oklch(0.32 0 0);
+  --color-on-btn: #ffffff;
+  --color-focus: oklch(0.555 0.163 49);
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --hero-from: #000000;
+    --hero-to: #666666;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #000000;
+      --color-surface: #181818;
+      --color-surface-2: #272727;
+      --color-raised: #1f1f1f;
+      --color-line: oklch(1 0 0 / 0.08);
+      --color-line-strong: oklch(1 0 0 / 0.16);
+      --color-fg: oklch(0.97 0 0);
+      --color-fg-muted: oklch(0.72 0 0);
+      --color-chord: oklch(0.82 0.14 75);
+      --color-accent: oklch(0.82 0.14 75);
+      --color-on-accent: oklch(0.22 0.04 55);
+      --color-accent-soft: oklch(0.32 0.06 65);
+      --color-btn: oklch(0.97 0 0);
+      --color-btn-hover: oklch(0.86 0 0);
+      --color-on-btn: #000000;
+      --color-focus: oklch(0.82 0.14 75);
+      --hero-from: #ffffff;
+      --hero-to: #9b9b9b;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+  p, li, dd, dt, figcaption, summary {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Named text styles (landing page skill, B1). */
+@utility heading-1 { font-size: var(--text-6xl); line-height: 1; font-weight: 600; letter-spacing: -0.035em; }
+@utility heading-2 { font-size: var(--text-5xl); line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+@utility heading-3 { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); font-weight: 600; letter-spacing: -0.025em; }
+@utility heading-4 { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-weight: 600; letter-spacing: -0.02em; }
+@utility heading-5 { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); font-weight: 600; letter-spacing: -0.015em; }
+@utility heading-6 { font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: 600; letter-spacing: -0.01em; }
+@utility title-2 { font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: 500; }
+@utility title-3 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 500; }
+@utility title-4 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+@utility body-3 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 400; }
+@utility body-5 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+@utility body-6 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 400; }
+@utility body-7 { font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: 400; }
+@utility body-8 { font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: 400; }
+@utility button-md { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 600; }
+@utility button-sm { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 600; }
+@utility caption-1 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+@utility caption-2 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 400; }
+@utility caption-3 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 600; }
+@utility caption-4 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 500; }
+@utility caption-5 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 400; }
+/* chord names: mono, so they line up */
+@utility chord { font-family: var(--font-mono); font-weight: 600; color: var(--color-chord); }
+
+/* Hero heading: left to right gradient on the text only (B5).
+   Each lyric chunk is its own box (chords sit above them), so the gradient is
+   pinned to the viewport and its stops to the centred 680px column. That way
+   the chunks share one sweep instead of each restarting it. */
+@utility hero-gradient {
+  background-image: linear-gradient(to right, var(--hero-from) calc(50% - 340px), var(--hero-to) calc(50% + 340px));
+  background-attachment: fixed;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Main action. Text colour comes from the theme, so it flips in dark mode. */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-btn);
+  color: var(--color-on-btn);
+  transition:
+    background-color 300ms var(--ease-brand),
+    transform 300ms var(--ease-brand);
+  &:hover {
+    background: var(--color-btn-hover);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Quieter action next to a main one. */
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-raised);
+  color: var(--color-fg);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  transition:
+    background-color 300ms var(--ease-brand),
+    transform 300ms var(--ease-brand);
+  &:hover {
+    background: var(--color-surface-2);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Scroll reveal: rise 32px and fade, once. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 700ms var(--ease-brand),
+    transform 700ms var(--ease-brand);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The first screen rises in on load with plain CSS, so it never waits on a script. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  animation: rise-in 800ms var(--ease-brand) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Hero chords drop onto the headline when the page opens. */
+@keyframes chord-drop {
+  from { opacity: 0; transform: translateY(-0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+.chord-drop {
+  animation: chord-drop 600ms var(--ease-brand) both;
+  animation-delay: var(--drop-delay, 0ms);
+}
+
+/* Tagline: each word goes from muted to full colour as it crosses the line. */
+.tagline-word {
+  opacity: 0.3;
+  transition: opacity 500ms var(--ease-brand);
+}
+.tagline-word[data-on] {
+  opacity: 1;
+}
+
+/* FAQ: the plus turns into a cross when open. */
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transform: none;
+    transition: opacity 300ms var(--ease-brand);
+  }
+  .chord-drop,
+  .rise-in {
+    animation: none;
+  }
+  .tagline-word {
+    opacity: 1;
+    transition: none;
+  }
+}

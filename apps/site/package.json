@@ -1,0 +1,38 @@
+{
+  "name": "@chordcraft/site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && tsc -p functions && vite build",
+    "build:site": "bun scripts/build-site.mjs",
+    "make-admin": "bun scripts/make-admin.mjs",
+    "deploy": "bun run build:site && bun run db:migrate && bunx wrangler pages deploy --branch main --commit-dirty=true",
+    "db:migrate": "bunx wrangler d1 migrations apply chordcraft-db --remote",
+    "dev:api": "bunx wrangler d1 migrations apply chordcraft-db --local && bunx wrangler pages dev --port 8788",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc -p functions"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "i18next": "^27.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261110.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "wrangler": "4.159.0"
+  }
+}

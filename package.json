@@ -1,0 +1,14 @@
+{
+  "name": "chordcraft-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --filter @chordcraft/web dev",
+    "dev:site": "bun run --filter @chordcraft/site dev",
+    "dev:api": "bun run --filter @chordcraft/site dev:api",
+    "test": "bun run --filter '*' test",
+    "typecheck": "bun run --filter '*' typecheck",
+    "build": "bun run --filter @chordcraft/site build:site"
+  }
+}
