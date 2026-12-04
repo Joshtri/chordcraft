@@ -1,3 +1,5 @@
+import sectionData from '../data/sections.json';
+
 /**
  * Song sections ("Verse 1", "Chorus", "Reff" …). A line holding only a section
  * name becomes a label on the chord sheet. This list also feeds the editor's
@@ -14,20 +16,8 @@ export interface SectionType {
   numbered?: boolean;
 }
 
-export const SECTION_TYPES: SectionType[] = [
-  { name: 'Intro', aliases: ['Overture', 'Prelude', 'Pembuka'], description: 'Instrumental opening before the singing starts.' },
-  { name: 'Verse', aliases: ['Bait'], numbered: true, description: 'Tells the story. Same melody each time, different words.' },
-  { name: 'Pre-Chorus', aliases: ['Pre-Reff'], description: 'Short build-up that leads into the chorus.' },
-  { name: 'Chorus', aliases: ['Reff', 'Ref', 'Refrain', 'Hook'], description: 'The main part that repeats with the same words, usually the most memorable.' },
-  { name: 'Post-Chorus', aliases: [], description: 'Short part right after the chorus, often repeating one phrase.' },
-  { name: 'Bridge', aliases: ['Jembatan', 'Middle 8'], description: 'A different part, usually once near the end, before the last chorus.' },
-  { name: 'Interlude', aliases: ['Musik', 'Instrumental'], description: 'Instruments only, between sung parts.' },
-  { name: 'Solo', aliases: [], description: 'One instrument takes the lead, like a guitar solo.' },
-  { name: 'Breakdown', aliases: [], description: 'The band drops out or plays quietly, then builds back up.' },
-  { name: 'Vamp', aliases: [], description: 'A short chord pattern repeated as long as needed. Common in worship sets.' },
-  { name: 'Tag', aliases: [], description: 'The last line or two repeated to close a part or the song.' },
-  { name: 'Outro', aliases: ['Ending', 'Coda', 'Penutup'], description: 'The closing part of the song.' },
-];
+/** Section types, from data/sections.json so they can be edited without touching code. */
+export const SECTION_TYPES: SectionType[] = sectionData.sections;
 
 /** Every accepted spelling, with the section type it belongs to. */
 export const SECTION_TERMS: { term: string; type: SectionType }[] = SECTION_TYPES.flatMap((type) =>

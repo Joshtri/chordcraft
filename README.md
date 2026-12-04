@@ -80,7 +80,7 @@ Most chord-related contributions only touch `packages/core`, which has fast, pla
 
 ## Contributing
 
-Contributions of every size are welcome, including from people who don't write code: chord fingerings, section names in your language, translations, bug reports with a song that breaks the parser.
+Contributions of every size are welcome, including from people who don't write code: chord diagrams and section names live in plain [JSON files](packages/core/data/README.md) you can edit in the browser, plus translations and bug reports with a song that breaks the parser.
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md) (setup, commit style, pull requests).
 2. Pick an issue labelled [`good first issue`](https://github.com/Joshtri/chordcraft/labels/good%20first%20issue), or open one to discuss your idea.
@@ -91,7 +91,6 @@ Contributions of every size are welcome, including from people who don't write c
 - [ ] Ukulele chord diagrams (data is already in chords-db), then bass and piano
 - [ ] App interface in Indonesian and other languages
 - [ ] Fuller ChordPro support (more directives, import and export round trip)
-- [ ] Chord diagram data that non-programmers can edit (JSON) and request
 - [ ] Setlists, and PDF export
 - [ ] Installable web app (PWA)
 - [ ] `@chordcraft/core` as a documented npm package

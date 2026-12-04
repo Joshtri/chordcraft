@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChordCraft guitar chord shapes",
+  "description": "Extra guitar chord diagrams, added on top of chords-db. See data/README.md.",
+  "type": "object",
+  "required": ["chords"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "chords": {
+      "type": "object",
+      "description": "Chord name (as written in songs, e.g. \"Am7/G\") → one or more ways to play it.",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["frets"],
+          "additionalProperties": false,
+          "properties": {
+            "frets": {
+              "type": "string",
+              "description": "Frets from the low E string to the high e string. x = muted, 0 = open. Use spaces or dashes between frets when any fret is 10 or higher: \"x 10 12 12 11 x\".",
+              "pattern": "^([0-9xX]{6}|([0-9]{1,2}|[xX])([ -]([0-9]{1,2}|[xX])){5})$"
+            },
+            "fingers": {
+              "type": "string",
+              "description": "Which finger presses each string, low E first: 1 index, 2 middle, 3 ring, 4 pinky, 0 none.",
+              "pattern": "^[0-4]{6}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

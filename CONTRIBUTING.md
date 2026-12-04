@@ -16,8 +16,8 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 **Without writing code**
 
 - Report a bug: a song or chord that shows up wrong is the most useful thing you can send. Paste the song text into the issue.
-- Request a chord diagram that is missing or wrong (use the "Chord request" issue form).
-- Suggest section names people use in your language (like `Reff` and `Bait` in Indonesian).
+- Add a missing chord diagram yourself in [`packages/core/data/guitar-chords.json`](packages/core/data/README.md), or ask for one with the "Chord request" issue form.
+- Add section names people use in your language (like `Reff` and `Bait` in Indonesian) to [`packages/core/data/sections.json`](packages/core/data/README.md).
 - Translate the website or, later, the app.
 - Try the app on your phone or with a screen reader and tell us what's hard to use.
 
@@ -118,7 +118,8 @@ docs: explain how to request a chord diagram
 | --- | --- |
 | How chords are read or transposed | `packages/core/src/chord.ts`, `notes.ts` |
 | The `[G]lyrics` format, chords list | `packages/core/src/sheet.ts` |
-| Section names and their aliases | `packages/core/src/section.ts` (`SECTION_TYPES`) |
+| Chord diagrams (no code needed) | `packages/core/data/guitar-chords.json` ([guide](packages/core/data/README.md)) |
+| Section names and their aliases (no code needed) | `packages/core/data/sections.json` |
 | Pasting from chord sites | `packages/core/src/ugImport.ts` |
 | Tabs, strumming patterns | `packages/core/src/tab.ts`, `strum.ts` |
 | ChordPro / text export and import | `packages/core/src/export/` |

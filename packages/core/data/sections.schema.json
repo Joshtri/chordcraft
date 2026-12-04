@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChordCraft song sections",
+  "description": "Section names recognised on their own line (Verse, Chorus …). See data/README.md.",
+  "type": "object",
+  "required": ["sections"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "aliases", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "description": "The English name shown in the app, e.g. \"Chorus\"." },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Other names people write for this part, in any language (\"Reff\", \"Coro\" …)."
+          },
+          "numbered": { "type": "boolean", "description": "True when songs usually number it: Verse 1, Verse 2." },
+          "description": { "type": "string", "description": "One plain sentence explaining the part, shown in suggestions." }
+        }
+      }
+    }
+  }
+}
