@@ -2,21 +2,70 @@
   "name": "@chordcraft/core",
   "private": true,
   "version": "0.1.0",
-  "description": "Chord sheet parsing, transposition, import/export and chord shape lookup used by ChordCraft.",
+  "description": "Parse, transpose, import and export chord sheets ([G]bracket chords, ChordPro, chords-over-lyrics), with section labels, guitar tabs and chord diagram lookup.",
+  "keywords": [
+    "chords",
+    "chord-sheet",
+    "chordpro",
+    "transpose",
+    "guitar",
+    "tabs",
+    "music",
+    "lyrics",
+    "ultimate-guitar"
+  ],
   "license": "MIT",
+  "author": "Joshtri Lenggu",
+  "homepage": "https://github.com/Joshtri/chordcraft/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joshtri/chordcraft.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/Joshtri/chordcraft/issues",
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "chordcraft-source": "./src/index.ts",
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./data/guitar-chords.json": "./data/guitar-chords.json",
+    "./data/sections.json": "./data/sections.json",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
+    "build": "tsdown",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:package": "tsdown && publint && attw --pack . --profile node16 && node scripts/smoke.mjs"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@tombatossals/chords-db": "^0.5.1",
     "@types/node": "^26.6.6",
+    "publint": "0.3.25",
+    "tsdown": "0.23.8",
     "typescript": "~6.0.3",
     "vitest": "^5.1.0"
   }

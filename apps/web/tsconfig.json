@@ -8,6 +8,8 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
+    /* Use @chordcraft/core from source inside the monorepo (see packages/core/package.json) */
+    "customConditions": ["chordcraft-source"],
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
