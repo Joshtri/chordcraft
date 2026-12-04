@@ -6,7 +6,7 @@
 
 **Write chord sheets the easy way.** Type a chord in square brackets before a word, and ChordCraft shows it above the lyrics, transposes it, and shows you how to play it.
 
-[**Try it in your browser →**](https://chordcraft-60z.pages.dev/app/) · [Website](https://chordcraft-60z.pages.dev) · [Contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/Joshtri/chordcraft/labels/good%20first%20issue)
+[**Try it in your browser →**](https://chordcraft-60z.pages.dev/app/) · [Website](https://chordcraft-60z.pages.dev) · [Song format guide](docs/song-format.md) · [Contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/Joshtri/chordcraft/labels/good%20first%20issue)
 
 [![CI](https://github.com/Joshtri/chordcraft/actions/workflows/ci.yml/badge.svg)](https://github.com/Joshtri/chordcraft/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
