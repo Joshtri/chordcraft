@@ -3,7 +3,10 @@ name = "chordcraft"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-10-16"
 
-# Accounts live here. Tables are created by the files in migrations/:
+# Accounts live here. Forks: create your own database with
+#   bunx wrangler d1 create chordcraft-db
+# and put its id below. Local development (`bun run dev:api`) works with any id.
+# Tables are created by the files in migrations/:
 #   bunx wrangler d1 migrations apply chordcraft-db --remote
 [[d1_databases]]
 binding = "DB"
@@ -11,7 +14,7 @@ database_name = "chordcraft-db"
 database_id = "d5149c25-f5a8-4800-97d2-aa1edeee2051"
 migrations_dir = "migrations"
 
-# Public settings for the API. Secrets (TURNSTILE_SECRET, EMAIL_API_TOKEN) are set with
+# Public settings for the API. Secrets (TURNSTILE_SECRET, EMAIL_API_TOKEN, CF_ACCOUNT_ID) are set with
 #   bunx wrangler pages secret put NAME --project-name chordcraft
 # and, on this computer, in .dev.vars (which overrides these values).
 [vars]
@@ -21,4 +24,3 @@ TURNSTILE_HOSTNAMES = "chordcraft-60z.pages.dev"
 # Email with confirmation and reset links (Cloudflare Email Service). Off while EMAIL_FROM is empty.
 # EMAIL_FROM must be an address on a domain set up with: bunx wrangler email sending enable your-domain.com
 EMAIL_FROM = ""
-CF_ACCOUNT_ID = "b6ffb4e460526c534802e9e2c4582f9f"
