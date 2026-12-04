@@ -1,4 +1,4 @@
-import type { Song } from '../../core/song';
+import type { Song } from '@chordcraft/core';
 import { SongChords } from './SongChords';
 import { SongSheet } from './SongSheet';
 

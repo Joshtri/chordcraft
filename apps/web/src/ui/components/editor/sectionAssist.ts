@@ -1,7 +1,7 @@
 import { autocompletion, type Completion, type CompletionContext, type CompletionResult } from '@codemirror/autocomplete';
 import { type Diagnostic, linter } from '@codemirror/lint';
 import type { Extension } from '@codemirror/state';
-import { SECTION_TYPES, sectionLabelFor, suggestSectionName } from '../../../core/section';
+import { SECTION_TYPES, sectionLabelFor, suggestSectionName } from '@chordcraft/core';
 
 /**
  * Suggests section names (Verse, Chorus, Reff …) while typing at the start of a

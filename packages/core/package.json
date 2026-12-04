@@ -1,0 +1,23 @@
+{
+  "name": "@chordcraft/core",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Chord sheet parsing, transposition, import/export and chord shape lookup used by ChordCraft.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tombatossals/chords-db": "^0.5.1",
+    "@types/node": "^26.6.6",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

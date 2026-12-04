@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { soundingPitches, STANDARD_TUNING } from '../../core/shapes/pitches';
-import { playItems, type PlayItem } from '../../core/sheet';
-import { strokeAt, strumPattern } from '../../core/strum';
+import { soundingPitches, STANDARD_TUNING } from '@chordcraft/core';
+import { playItems, type PlayItem } from '@chordcraft/core';
+import { strokeAt, strumPattern } from '@chordcraft/core';
 import { audioNow, playChord, playNotes, stopChord } from '../audio/guitar';
 import { useChordDb } from './useChordDb';
 

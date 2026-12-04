@@ -2,7 +2,7 @@ import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { Input } from '@base-ui/react/input';
 import { Plus, Search, Trash2, X } from 'lucide-react';
 import { useMemo, useState, type Ref } from 'react';
-import type { Song } from '../../core/song';
+import type { Song } from '@chordcraft/core';
 import { ariaShortcut, shortcutLabel, SHORTCUTS } from '../shortcuts';
 import { Button, IconButton } from './ui/Button';
 import {

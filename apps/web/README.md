@@ -8,22 +8,18 @@ Write lyrics with chords, paste songs from Ultimate Guitar, fix any chord in one
 | --- | --- |
 | `bun run dev` | Web app at http://localhost:1420. For the login to work, run `bun run dev:api` in `apps/site` first. |
 | `bun run tauri dev` | Desktop window with live reload |
-| `bun run test` | Core logic tests (Vitest) |
 | `bun run typecheck` | TypeScript check |
 | `bun run build` | Web build in `dist/`, made to live at `/app/` on the website (the landing page's `bun run build:site` puts it there) |
 | `bun run tauri build` | Desktop installer in `src-tauri/target/release/bundle/` |
 
 ## How the code is organised
 
+Chord logic (parsing, transposing, sections, tabs, import/export, chord shape lookup) lives in
+[`packages/core`](../../packages/core) and is imported as `@chordcraft/core`.
+
 ```
 src/
-├─ core/        Pure logic: no DOM, no browser APIs, no Tauri. Tested.
-│  ├─ chord.ts, notes.ts, section.ts    chord names, transposing, section labels
-│  ├─ sheet.ts                          [G]bracket source → lines and chord positions
-│  ├─ ugImport.ts                       "chords above lyrics" text → bracket source
-│  ├─ song.ts                           Song type, example song
-│  ├─ shapes/                           chord diagrams (chords-db data + lookup)
-│  └─ export/                           .chordcraft project files, ChordPro, plain text
+├─ chordDb/     Loads the chord shape data (chords-db) on first use
 ├─ auth/        Login screen, account menu items, and the client for the account API
 ├─ storage/     IndexedDB through Dexie (songs, settings). Same on web and desktop.
 ├─ platform/    The only code that differs per platform: save/open files, print.
@@ -35,7 +31,7 @@ src-tauri/      Rust shell: registers the dialog and fs plugins
 
 Three rules keep web and desktop in sync:
 
-1. `core/` stays pure, so it runs anywhere and is easy to test.
+1. `@chordcraft/core` stays pure (no DOM, no browser APIs, no Tauri), so it runs anywhere and is easy to test.
 2. Only `platform/` knows whether it runs in a browser or in Tauri (`isTauri()` is checked once).
 3. Anything that works the same in both (IndexedDB, SVG, printing) is shared code with no adapter.
 
@@ -52,7 +48,7 @@ Everyone logs in before using the app, on the web and on desktop. The account AP
 
 Chords go in square brackets right before the syllable they belong to. A line with just a section name (`Verse 1`, `Chorus`, `[Bridge]`, `Reff`) becomes a label.
 
-Section names are listed once in `src/core/section.ts` (`SECTION_TYPES`, with Indonesian aliases and a short explanation each). That list drives label detection, the suggestions while typing, the spelling hints ("Chours" → Chorus) and the Add section menu, so a new section type only needs adding there.
+Section names are listed once in `packages/core/src/section.ts` (`SECTION_TYPES`, with Indonesian aliases and a short explanation each). That list drives label detection, the suggestions while typing, the spelling hints ("Chours" → Chorus) and the Add section menu, so a new section type only needs adding there.
 
 ```
 Verse 1

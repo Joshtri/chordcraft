@@ -3,8 +3,8 @@ import { Fieldset } from '@base-ui/react/fieldset';
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { useMemo, useState } from 'react';
-import { collectChords } from '../../core/sheet';
-import { hasBracketChords, importChordSheet } from '../../core/ugImport';
+import { collectChords } from '@chordcraft/core';
+import { hasBracketChords, importChordSheet } from '@chordcraft/core';
 import { Button } from './ui/Button';
 import {
   backdropClass,

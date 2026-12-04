@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { loadChordDb } from '../../core/shapes/load';
-import type { ChordDb } from '../../core/shapes/types';
+import { loadChordDb } from '../../chordDb/load';
+import type { ChordDb } from '@chordcraft/core';
 
 let cached: ChordDb | null = null;
 

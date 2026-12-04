@@ -1,6 +1,6 @@
 import { Popover } from '@base-ui/react/popover';
 import { memo, useEffect, useMemo, useRef } from 'react';
-import { parseSheet, type Segment } from '../../core/sheet';
+import { parseSheet, type Segment } from '@chordcraft/core';
 import type { Store, TabCursor } from '../hooks/useSongPlayer';
 import { chordPopover } from './ChordPopover';
 import { TabBlockView } from './TabBlockView';

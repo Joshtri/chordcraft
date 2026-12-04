@@ -1,5 +1,5 @@
 // Just enough chord logic for the editor preview on the landing page.
-// The real parser lives in the app (src/core/sheet.ts).
+// The real parser lives in the app (packages/core/src/sheet.ts).
 
 const NOTES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 const ALIASES: Record<string, number> = { Db: 1, 'D#': 3, Gb: 6, 'G#': 8, 'A#': 10 };
