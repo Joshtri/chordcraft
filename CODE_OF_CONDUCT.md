@@ -27,7 +27,7 @@ This applies in all project spaces (issues, pull requests, discussions, chats) a
 
 ## Reporting
 
-If you experience or witness unacceptable behaviour, report it privately to the maintainer at **[CONTACT EMAIL]**. Every report will be reviewed and investigated promptly and fairly, and the reporter's privacy will be respected.
+If you experience or witness unacceptable behaviour, report it privately to the maintainer at **stuffofyos1516@gmail.com**. Every report will be reviewed and investigated promptly and fairly, and the reporter's privacy will be respected.
 
 ## Enforcement
 
