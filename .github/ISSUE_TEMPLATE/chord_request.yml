@@ -8,6 +8,7 @@ body:
       value: |
         No coding needed. Tell us the chord and, if you know it, how you play it.
         Fret notation goes from the **low E string to the high e string**, with `x` for a muted string and `0` for an open one. Example: C major is `x32010`.
+        Comfortable with GitHub? You can add it yourself: see [the chord data guide](https://github.com/Joshtri/chordcraft/blob/main/packages/core/data/README.md).
   - type: input
     id: chord
     attributes:

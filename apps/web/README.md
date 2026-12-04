@@ -49,7 +49,7 @@ Accounts are optional: the app opens straight away and songs are only ever store
 
 Chords go in square brackets right before the syllable they belong to. A line with just a section name (`Verse 1`, `Chorus`, `[Bridge]`, `Reff`) becomes a label.
 
-Section names are listed once in `packages/core/src/section.ts` (`SECTION_TYPES`, with Indonesian aliases and a short explanation each). That list drives label detection, the suggestions while typing, the spelling hints ("Chours" → Chorus) and the Add section menu, so a new section type only needs adding there.
+Section names are listed once in `packages/core/data/sections.json` (with Indonesian aliases and a short explanation each). That list drives label detection, the suggestions while typing, the spelling hints ("Chours" → Chorus) and the Add section menu, so a new section type only needs adding there.
 
 ```
 Verse 1

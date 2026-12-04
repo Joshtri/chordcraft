@@ -13,3 +13,4 @@ export * from './export/projectFile';
 export * from './shapes/types';
 export * from './shapes/lookup';
 export * from './shapes/pitches';
+export * from './shapes/custom';

@@ -10,9 +10,11 @@ The chord logic behind ChordCraft, with no UI, storage or platform code:
 | `ugImport` | Turn "chords above lyrics" text (as copied from chord sites) into the bracket format |
 | `tab`, `strum` | Read guitar tablature with timing, strumming patterns |
 | `export/*` | ChordPro and plain-text export/import, `.chordcraft` project files |
-| `shapes/*` | Pick chord diagrams from [chords-db](https://github.com/tombatossals/chords-db) data, MIDI pitches of a shape |
+| `shapes/*` | Pick chord diagrams from [chords-db](https://github.com/tombatossals/chords-db) data plus ChordCraft's own shapes (`withCustomShapes`), MIDI pitches of a shape |
 
-The chord shape data is not bundled: callers pass a chords-db `ChordDb` object to `findShapes` and friends.
+Hand-editable data (extra chord diagrams, section names) lives in [`data/`](data/README.md) and is checked by tests.
+
+The chords-db shape data is not bundled: callers pass a chords-db `ChordDb` object to `findShapes` and friends.
 
 ```ts
 import { parseSheet, transposeSource } from '@chordcraft/core';

@@ -1,4 +1,4 @@
-import { parseChord } from '../chord';
+import { parseChord, type Chord } from '../chord';
 import { noteIndex, spellNote } from '../notes';
 import type { ChordDb, ChordShape, ShapeLookup } from './types';
 
@@ -36,9 +36,27 @@ function suffixLabel(suffix: string): string {
   return suffix;
 }
 
-function entriesFor(db: ChordDb, root: string) {
+/** chords-db key for a root note ("C#" and "Db" → "Csharp"), or undefined. */
+export function dbKeyFor(root: string): string | undefined {
   const i = noteIndex(root);
-  return i < 0 ? undefined : db.chords[DB_KEYS[i]];
+  return i < 0 ? undefined : DB_KEYS[i];
+}
+
+/**
+ * The chords-db suffix a chord is stored under: "major", "m7", "/F#", "m/G", and for slash
+ * chords chords-db doesn't have, the same pattern ("m7/G", "add9/E"). Qualities with no
+ * chords-db name are kept as written.
+ */
+export function dbSuffixFor(chord: Chord): string {
+  const named = SUFFIX[chord.quality] ?? chord.quality;
+  if (!chord.bass) return named;
+  const head = named === 'major' ? '' : named === 'minor' ? 'm' : named;
+  return `${head}/${DB_BASS[noteIndex(chord.bass)]}`;
+}
+
+function entriesFor(db: ChordDb, root: string) {
+  const key = dbKeyFor(root);
+  return key ? db.chords[key] : undefined;
 }
 
 function positionsFor(db: ChordDb, root: string, suffix: string): ChordShape[] {
@@ -81,15 +99,14 @@ export function findShapes(db: ChordDb, name: string): ShapeLookup {
     return { shownAs: name, shapes: [], exact: false, note: `"${name}" is not a chord name I can read.` };
   }
   const { root, quality, bass } = chord;
-  const suffix = SUFFIX[quality];
   const isMinorish = quality.startsWith('m') && !quality.startsWith('maj');
   const baseSuffix = isMinorish ? 'minor' : 'major';
+  // qualities chords-db has no name for can still have shapes added from data/guitar-chords.json
+  const suffix = SUFFIX[quality] ?? (positionsFor(db, root, quality).length ? quality : undefined);
 
-  // 1. slash chords that chords-db knows (C/E, Am/G …)
-  if (bass && (suffix === 'major' || suffix === 'minor')) {
-    const bassName = DB_BASS[noteIndex(bass)];
-    const slash = (suffix === 'minor' ? 'm/' : '/') + bassName;
-    const shapes = positionsFor(db, root, slash);
+  // 1. slash chords with their own shapes (C/E, Am/G, and Am7/G … from data/guitar-chords.json)
+  if (bass) {
+    const shapes = positionsFor(db, root, dbSuffixFor(chord));
     if (shapes.length) return { shownAs: name, shapes, exact: true };
   }
 
