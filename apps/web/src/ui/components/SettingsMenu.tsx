@@ -1,6 +1,6 @@
 import { Menu } from '@base-ui/react/menu';
 import { Toolbar } from '@base-ui/react/toolbar';
-import { ChartColumn, Check, LogOut, MailWarning, Settings2, Trash2 } from 'lucide-react';
+import { ChartColumn, Check, LogIn, LogOut, MailWarning, Settings2, Trash2, UserPlus } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { openSitePage } from '../../auth/api';
 import { useAuth } from '../../auth/AuthGate';
@@ -38,7 +38,8 @@ export function SettingsMenu({ settings }: { settings: Settings }) {
   const [deleting, setDeleting] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const verification = useResendVerification();
-  const unconfirmed = !auth.user.emailVerified && auth.emailEnabled;
+  const { user } = auth;
+  const unconfirmed = !!user && !user.emailVerified && auth.emailEnabled;
   return (
     <>
       <Menu.Root>
@@ -101,42 +102,65 @@ export function SettingsMenu({ settings }: { settings: Settings }) {
               <Menu.Separator className={menuSeparatorClass} />
               <Menu.Group>
                 <Menu.GroupLabel className={menuGroupLabelClass}>Account</Menu.GroupLabel>
-                <p className="truncate px-2.5 pb-1.5 text-sm text-fg-muted" title={auth.user.email}>
-                  {auth.user.email}
-                  {auth.offline && ' · offline'}
-                  {unconfirmed && ' · not confirmed'}
-                </p>
-                {unconfirmed && (
-                  <Menu.Item
-                    className={menuItemClass}
-                    onClick={() => void verification.resend()}
-                    disabled={auth.offline || verification.busy}
-                  >
-                    <MailWarning size={15} aria-hidden />
-                    <span className="flex-1">Send confirmation email</span>
-                  </Menu.Item>
+                {!user && (
+                  <>
+                    <p className="px-2.5 pb-1.5 text-sm text-pretty text-fg-muted">
+                      Not logged in. Songs are saved on this device.
+                    </p>
+                    <Menu.Item className={menuItemClass} onClick={() => auth.openAccountScreen('login')}>
+                      <LogIn size={15} aria-hidden />
+                      <span className="flex-1">Log in…</span>
+                    </Menu.Item>
+                    <Menu.Item className={menuItemClass} onClick={() => auth.openAccountScreen('signup')}>
+                      <UserPlus size={15} aria-hidden />
+                      <span className="flex-1">Create an account…</span>
+                    </Menu.Item>
+                  </>
                 )}
-                {auth.user.isAdmin && (
-                  <Menu.Item className={menuItemClass} onClick={() => openSitePage('/admin')}>
-                    <ChartColumn size={15} aria-hidden />
-                    <span className="flex-1">User stats</span>
-                  </Menu.Item>
+                {user && (
+                  <>
+                    <p className="truncate px-2.5 pb-1.5 text-sm text-fg-muted" title={user.email}>
+                      {user.email}
+                      {auth.offline && ' · offline'}
+                      {unconfirmed && ' · not confirmed'}
+                    </p>
+                    {unconfirmed && (
+                      <Menu.Item
+                        className={menuItemClass}
+                        onClick={() => void verification.resend()}
+                        disabled={auth.offline || verification.busy}
+                      >
+                        <MailWarning size={15} aria-hidden />
+                        <span className="flex-1">Send confirmation email</span>
+                      </Menu.Item>
+                    )}
+                    {user.isAdmin && (
+                      <Menu.Item className={menuItemClass} onClick={() => openSitePage('/admin')}>
+                        <ChartColumn size={15} aria-hidden />
+                        <span className="flex-1">User stats</span>
+                      </Menu.Item>
+                    )}
+                    <Menu.Item className={menuItemClass} onClick={() => setLoggingOut(true)}>
+                      <LogOut size={15} aria-hidden />
+                      <span className="flex-1">Log out…</span>
+                    </Menu.Item>
+                    <Menu.Item className={menuItemClass} onClick={() => setDeleting(true)} disabled={auth.offline}>
+                      <Trash2 size={15} aria-hidden />
+                      <span className="flex-1">Delete account…</span>
+                    </Menu.Item>
+                  </>
                 )}
-                <Menu.Item className={menuItemClass} onClick={() => setLoggingOut(true)}>
-                  <LogOut size={15} aria-hidden />
-                  <span className="flex-1">Log out…</span>
-                </Menu.Item>
-                <Menu.Item className={menuItemClass} onClick={() => setDeleting(true)} disabled={auth.offline}>
-                  <Trash2 size={15} aria-hidden />
-                  <span className="flex-1">Delete account…</span>
-                </Menu.Item>
               </Menu.Group>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>
       </Menu.Root>
-      <LogOutDialog open={loggingOut} onOpenChange={setLoggingOut} />
-      <DeleteAccountDialog open={deleting} onOpenChange={setDeleting} />
+      {user && (
+        <>
+          <LogOutDialog open={loggingOut} onOpenChange={setLoggingOut} />
+          <DeleteAccountDialog open={deleting} onOpenChange={setDeleting} />
+        </>
+      )}
     </>
   );
 }

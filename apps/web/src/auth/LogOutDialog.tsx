@@ -10,11 +10,11 @@ import {
   dialogTextClass,
   dialogTitleClass,
 } from '../ui/components/ui/recipes';
-import { useAuth } from './AuthGate';
+import { useSignedInAuth } from './AuthGate';
 
 /** Confirms before logging out. Songs on the device stay. */
 export function LogOutDialog({ open, onOpenChange }: { open: boolean; onOpenChange(open: boolean): void }) {
-  const { user, logOut } = useAuth();
+  const { user, logOut } = useSignedInAuth();
   const [busy, setBusy] = useState(false);
 
   async function confirm() {
@@ -35,7 +35,7 @@ export function LogOutDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         <AlertDialog.Popup className={dialogClass}>
           <AlertDialog.Title className={dialogTitleClass}>Log out?</AlertDialog.Title>
           <AlertDialog.Description className={dialogTextClass}>
-            You’ll need to log in again as {user.email} to keep using ChordCraft. Songs saved on this device are kept.
+            You can keep using ChordCraft without an account, and log in again as {user.email} any time. Songs saved on this device are kept.
           </AlertDialog.Description>
           <div className={dialogActionsClass}>
             <AlertDialog.Close className={buttonClass({ variant: 'ghost' })} disabled={busy}>

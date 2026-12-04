@@ -119,8 +119,8 @@ const en = {
     title: 'Questions before your first song',
     sub: 'The questions musicians ask before they paste their first song.',
     items: [
-      { q: 'Is ChordCraft free?', a: 'Yes. Every feature works without paying. You only need a free account.' },
-      { q: 'Do I need an account?', a: 'Yes, a free one. Sign up with your email and a password the first time you open the app. The account only holds your email; your songs stay on your device.' },
+      { q: 'Is ChordCraft free?', a: 'Yes. Every feature works without paying, and you don’t need an account.' },
+      { q: 'Do I need an account?', a: 'No. The app opens straight away and saves your songs on your device. A free account is optional; it only holds your email.' },
       {
         q: 'Where are my songs saved?',
         a: 'On your device. The browser version keeps them in your browser storage, and the desktop app keeps them on your computer. Nothing is uploaded. Clearing your browser data removes them, so export a .chordcraft backup now and then.',
@@ -134,7 +134,7 @@ const en = {
         a: 'ChordCraft project files (.chordcraft), ChordPro files (.cho, .chopro, .chordpro, .crd) and plain text (.txt). A project file can hold one song or your whole library.',
       },
       { q: 'Does it work on my phone?', a: 'Yes, in a mobile browser. The layout adapts to small screens and the song list moves into a drawer. The desktop app is for Windows and macOS.' },
-      { q: 'Does it work offline?', a: 'The desktop app works offline once you have logged in the first time. The browser version needs a connection to open the page, and your saved songs stay on the device either way.' },
+      { q: 'Does it work offline?', a: 'The desktop app works offline. The browser version needs a connection to open the page, and your saved songs stay on the device either way.' },
       { q: 'Is it only for guitar?', a: 'Chord diagrams and playback are for guitar in standard tuning. The chord sheets themselves work for any instrument, including piano, ukulele and bass.' },
       { q: 'Does it understand Indonesian section names?', a: 'Yes. Reff, Bait, Pembuka, Jembatan and Penutup are recognised as Chorus, Verse, Intro, Bridge and Outro.' },
       { q: 'Can I print a song?', a: 'Yes. Print gives you a clean sheet with chords above the lyrics, without the editor around it.' },
@@ -162,7 +162,7 @@ const en = {
       intro: 'ChordCraft is built so your songs stay with you.',
       sections: [
         { h: 'Your songs', p: 'Songs and settings are stored on your device: in your browser storage for the web version, or on your computer for the desktop app. They are not sent to us or to anyone else.' },
-        { h: 'Your account', p: 'To use ChordCraft you create an account with your email and a password. We store your email, a scrambled (hashed) form of your password that cannot be turned back into the password, when you signed up, when you last used the app, and whether you use the web or desktop version. We use this only to let you log in and to count how many people use ChordCraft. We never sell it or share it for advertising. You can delete your account at any time from Settings in the app, which removes this data.' },
+        { h: 'Your account', p: 'An account is optional: ChordCraft works without one. If you create an account with your email and a password, we store your email, a scrambled (hashed) form of your password that cannot be turned back into the password, when you signed up, when you last used the app, and whether you use the web or desktop version. We use this only to let you log in and to count how many people use ChordCraft. We never sell it or share it for advertising. You can delete your account at any time from Settings in the app, which removes this data.' },
         { h: 'Emails and the bot check', p: 'We email you only about your account: a link to confirm your email address, and a link to reset your password when you ask for one. We never send newsletters or ads. When you sign up or ask for a password reset, Cloudflare Turnstile checks that you are a person and not an automated program. It looks at signals from your browser for this check only, without tracking cookies.' },
         { h: 'This website', p: 'The site that serves ChordCraft may keep standard server logs, such as IP address, browser type and the time of a request, to keep the service running. These logs are not used to identify you.' },
         { h: 'Cookies', p: 'ChordCraft uses one cookie to keep you logged in on the website. It does not use tracking or advertising cookies. It remembers your language choice in your browser storage.' },
@@ -174,7 +174,7 @@ const en = {
       intro: 'By using ChordCraft you agree to these terms.',
       sections: [
         { h: 'Using ChordCraft', p: 'You may use ChordCraft for personal, church, school or band use. Do not use it to break the law or to harm the service.' },
-        { h: 'Your account', p: 'You need a free account to use ChordCraft. Keep your password to yourself, since anyone with it can log in as you. We may close accounts that are used to harm the service.' },
+        { h: 'Your account', p: 'An account is optional and free. If you make one, keep your password to yourself, since anyone with it can log in as you. We may close accounts that are used to harm the service.' },
         { h: 'Your content', p: 'The songs you write or paste are yours. Lyrics and chords written by others belong to their authors, so respect their copyright when you share or print them.' },
         { h: 'No warranty', p: 'ChordCraft is provided as it is. We work to keep it reliable, but we cannot promise it will be free of errors. Keep backups of songs that matter to you.' },
         { h: 'Changes', p: 'We may update these terms. The date above shows the latest version.' },
