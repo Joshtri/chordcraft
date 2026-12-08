@@ -184,7 +184,23 @@ describe('files', () => {
 
   it('makes safe file names', () => {
     expect(fileBaseName('Kasih Setia-Mu (Live!)')).toBe('kasih-setia-mu-live');
+    expect(fileBaseName('Kau Baik (Live)')).toBe('kau-baik-live');
+    expect(fileBaseName('Café au Lait')).toBe('cafe-au-lait');
     expect(fileBaseName('???')).toBe('song');
+  });
+
+  it('preserves non-Latin letters and numbers in file names', () => {
+    expect(fileBaseName('夜に駆ける')).toBe('夜に駆ける');
+    expect(fileBaseName('Привет мир')).toBe('привет-мир');
+    expect(fileBaseName('Ёж и Й')).toBe('ёж-и-й');
+    expect(fileBaseName('مرحبا بالعالم')).toBe('مرحبا-بالعالم');
+    expect(fileBaseName('สวัสดี')).toBe('สวัสดี');
+    expect(fileBaseName('東京 2026')).toBe('東京-2026');
+  });
+
+  it('replaces unsafe file name characters and control characters', () => {
+    expect(fileBaseName('Song / Title: *?"<>|\\')).toBe('song-title');
+    expect(fileBaseName('Line\nBreak\tTitle')).toBe('line-break-title');
   });
 });
 
