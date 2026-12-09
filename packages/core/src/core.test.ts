@@ -13,7 +13,7 @@ import type { ChordDb, ChordShape } from './shapes/types';
 import { chordSequence, collectChords, parseSheet, playItems, removeChordAt, replaceChordAt, toTwoLineText, transposeSource } from './sheet';
 import { emptyGrid, gridIsEmpty, gridToLines, hasTechniqueMarks, isTabLine, linesToGrid, moveNote, parseTab, withFret } from './tab';
 import { STRUM_PATTERNS, strokeAt, strokeIndex, strumPattern } from './strum';
-import { hasBracketChords, importChordSheet, isChordLine, isChordsAboveLyrics } from './ugImport';
+import { hasBracketChords, importChordSheet, isChordLine, isChordsAboveLyrics, splitSectionChords } from './ugImport';
 
 const db = JSON.parse(
   readFileSync(createRequire(import.meta.url).resolve('@tombatossals/chords-db/lib/guitar.json'), 'utf8'),
@@ -171,6 +171,28 @@ describe('Ultimate Guitar paste', () => {
   it('does not mistake bracketed section labels for bracket chords', () => {
     expect(hasBracketChords('[Chorus]\nD    A\nWords')).toBe(false);
     expect(hasBracketChords('[D]Words')).toBe(true);
+  });
+
+  it('keeps a section name written on the same line as its chords', () => {
+    const pasted = '[Verse 1]\nG       C\nMorning light\n\nIntro: G D Em C';
+    expect(importChordSheet(pasted)).toBe('Verse 1\n[G]Morning [C]light\n\nIntro\n[G] [D] [Em] [C]');
+  });
+
+  it('keeps Outro, Interlude and bracketed or numbered names before chords', () => {
+    expect(importChordSheet('Outro: Am G F E')).toBe('Outro\n[Am] [G] [F] [E]');
+    expect(importChordSheet('Interlude:  C  G/B  Am  x2')).toBe('Interlude\n[C] [G/B] [Am] [x2]');
+    expect(importChordSheet('[Outro] Am G')).toBe('Outro\n[Am] [G]');
+    expect(importChordSheet('(Interlude) D A')).toBe('Interlude\n[D] [A]');
+    expect(importChordSheet('Verse 2: G D')).toBe('Verse 2\n[G] [D]');
+  });
+
+  it('does not split a lyric, or a chord line, that only looks like a label', () => {
+    expect(splitSectionChords('Intro: the band walks in')).toBeNull();
+    expect(splitSectionChords('Note: G D Em C')).toBeNull();
+    expect(splitSectionChords('[G] [D] [Em]')).toBeNull();
+    expect(splitSectionChords('Intro:')).toBeNull();
+    expect(importChordSheet('Intro:')).toBe('Intro');
+    expect(importChordSheet('G  D  Em  C')).toBe('[G] [D] [Em] [C]');
   });
 
   it('spots chord lines with N.C. and repeat marks', () => {

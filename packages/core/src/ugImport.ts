@@ -41,6 +41,23 @@ function mergeChordAndLyric(chordLine: string, lyricLine: string): string {
   return chars.join('').trimEnd();
 }
 
+// A section name at the start of a line: "Intro:", "[Outro]" or "(Interlude)".
+const SECTION_PREFIX_RE = /^(\s*(?:\[[^\]\n]+\]|\([^)\n]+\)|[^:[\]()\n]+:))(.*)$/;
+
+/**
+ * "Intro: G D Em C" or "[Outro] Am G": a section name and its chords on one line,
+ * the way chord sites often write instrumental parts. Without this the whole line
+ * reads as a chord line and the name is dropped. Returns the label and the chords,
+ * or null when the line isn't a section name followed by chords.
+ */
+export function splitSectionChords(line: string): { label: string; chords: string } | null {
+  const m = SECTION_PREFIX_RE.exec(line);
+  if (!m) return null;
+  const [, label, chords] = m;
+  if (!isSectionLabel(label) || !isChordLine(chords)) return null;
+  return { label: normalizeSectionLabel(label), chords };
+}
+
 /** Strips the markup Ultimate Guitar adds when copying its raw format. */
 function cleanUltimateGuitarMarkup(text: string): string {
   return text.replace(/\[\/?(ch|tab)\]/g, '');
@@ -58,6 +75,12 @@ export function importChordSheet(text: string): string {
     }
     if (isSectionLabel(line)) {
       out.push(normalizeSectionLabel(line));
+      continue;
+    }
+    const labelled = splitSectionChords(line);
+    if (labelled) {
+      // The label goes on its own line, so the chords can't line up with a lyric below; keep them as a chord line.
+      out.push(labelled.label, chordLineOnly(labelled.chords));
       continue;
     }
     if (isChordLine(line)) {
