@@ -62,7 +62,7 @@ ChordCraft can convert the common layout where a site puts a row of chords above
 G       C
 Morning light
 
-Em  D
+Em             D
 Footsteps find the road
 ```
 
