@@ -7,9 +7,11 @@ import { hasBracketChords, importChordSheet } from '../ugImport';
 export function fileBaseName(title: string): string {
   const base = title
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    // Accents on Latin letters are folded to ASCII; other scripts' marks are meaningful.
+    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
+    .normalize('NFC')
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '');
   return base || 'song';
 }
