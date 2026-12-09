@@ -39,7 +39,7 @@ That's the whole format. No accounts, no uploads: songs stay on your device.
 - **Paste from chord sites**: "chords above lyrics" text (as on Ultimate Guitar) is converted with each chord kept over the right syllable
 - **Hear it**: play a chord, or play the whole song with strumming patterns and tempo control
 - **Tabs**: paste guitar tablature, edit it on a grid, and play it back
-- **Section labels** (`Verse 2`, `[Chorus]`, `Bridge:`) with suggestions while typing, spelling fixes ("Chours" → Chorus) and Indonesian names (`Reff`, `Bait`)
+- **Section labels** (`Verse 2`, `[Chorus]`, `Bridge:`) with repeat counts (`Chorus x2` or `Chorus 2x`), suggestions while typing, spelling fixes ("Chours" → Chorus) and Indonesian names (`Reff`, `Bait`)
 - **Export** to ChordPro (`.cho`), plain text, or a `.chordcraft` backup of your whole library; print a clean sheet
 - **Web and desktop** (Windows, macOS) from the same code, works offline, light and dark themes
 - **No account needed**; an optional free account is available

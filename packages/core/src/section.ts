@@ -30,8 +30,9 @@ const NAMES = SECTION_TERMS.map(({ term }) => termPattern(term))
   .sort((a, b) => b.length - a.length)
   .join('|');
 
+const REPEAT_COUNT = String.raw`(?:x\d+|\d+x)`;
 const SECTION_RE = new RegExp(
-  `^\\s*[\\[({]?\\s*(?:${NAMES})(?:\\s*\\d+)?\\s*[\\])}:]?\\s*(?:\\(?x\\d+\\)?)?\\s*$`,
+  String.raw`^\s*[\[({]?\s*((?:${NAMES})(?:\s*\d+)?)\s*[\])}:]?\s*(\(?${REPEAT_COUNT}\)?)?\s*$`,
   'i',
 );
 
@@ -41,6 +42,12 @@ export function isSectionLabel(line: string): boolean {
 }
 
 export function normalizeSectionLabel(line: string): string {
+  const section = SECTION_RE.exec(line);
+  if (section) {
+    const [, label, repeat] = section;
+    return repeat ? `${label} ${repeat}` : label;
+  }
+
   return line
     .trim()
     .replace(/^[[({]\s*/, '')
@@ -56,8 +63,9 @@ export function sectionLabelFor(type: SectionType, source: string): string {
   let count = 0;
   let highest = 0;
   for (const line of source.split('\n')) {
-    if (!isSectionLabel(line)) continue;
-    const m = re.exec(line);
+    const section = SECTION_RE.exec(line);
+    if (!section) continue;
+    const m = re.exec(section[1]);
     if (!m) continue;
     count++;
     highest = Math.max(highest, Number(m[1] ?? 0));
