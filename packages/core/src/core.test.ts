@@ -21,20 +21,19 @@ const db = JSON.parse(
 
 describe('chords', () => {
   it('recognizes Unicode sharps and flats', () => {
-  expect(isChord('B♭')).toBe(true);
-  expect(isChord('F♯m')).toBe(true);
-});
+    expect(isChord('B♭')).toBe(true);
+    expect(isChord('F♯m')).toBe(true);
+  });
 
-it('transposes Unicode chords correctly', () => {
-  // Check B♭ and F♯m transposition here
-  expect(transposeChord('B♭', 2)).toBe('C');
-  expect(transposeChord('F♯m', 2)).toBe('G#m');
-});
+  it('transposes Unicode chords correctly', () => {
+    expect(transposeChord('B♭', 2)).toBe('C');
+    expect(transposeChord('F♯m', 2)).toBe('G#m');
+  });
 
-it('supports Unicode symbols in slash chords', () => {
-  // Check D♭/F♯ transposition here
-  expect(transposeChord('D♭/F♯', 2)).toBe('Eb/G#');
-});
+  it('supports Unicode symbols in slash chords', () => {
+    expect(transposeChord('D♭/F♯', 2)).toBe('Eb/G#');
+  });
+
   it.each(['G', 'Gm', 'G7', 'Gmaj7', 'Gm7b5', 'Gsus4', 'Gadd9', 'G/B', 'Bbm7', 'C#dim7', 'C2', 'Dsus', 'E5', 'Am(add9)'.replace('(add9)', 'add9'), 'Cmaj7#11', 'Ammaj7', 'F#7#9'])(
     'reads %s',
     (name) => expect(isChord(name)).toBe(true),
