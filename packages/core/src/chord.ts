@@ -6,7 +6,7 @@ export interface Chord {
   bass: string | null; // "B" in G/B
 }
 
-const NOTE = '[A-G](?:#|b)?';
+const NOTE = '[A-G](?:#|b|♯|♭)?';
 // Longest alternatives first so "mmaj7" is not read as "m" + "maj7".
 const QUALITY =
   '(?:mmaj|mMaj|mM|maj|min|m|M)?' +

@@ -11,6 +11,7 @@ const mod12 = (n: number) => ((n % 12) + 12) % 12;
 
 /** Pitch class 0–11 for a note name like "C#" or "Bb", or -1 if unknown. */
 export function noteIndex(note: string): number {
+  note = note.replace('♯', '#').replace('♭', 'b');
   const sharp = (SHARPS as readonly string[]).indexOf(note);
   if (sharp >= 0) return sharp;
   const flat = (FLATS as readonly string[]).indexOf(note);
@@ -18,7 +19,7 @@ export function noteIndex(note: string): number {
 }
 
 export function isFlatName(note: string): boolean {
-  return note.length > 1 && note[1] === 'b';
+  return note.length > 1 && (note[1] === 'b' || note[1] === '♭');
 }
 
 export function spellNote(index: number, preferFlats: boolean): string {
